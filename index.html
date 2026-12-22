@@ -398,7 +398,7 @@ function skyDlg(){dialog=['sky'];const c=sk(),w=wx(),m=pv.w||c.mode||'auto',h=pv
   open(`<div>${dh('하늘과 날씨')}
   <div>${c.place?`<h3>${E(c.place)}</h3><p class="dim num sm" style="margin:2px 0 12px">${wxBusy?'날씨를 받는 중이에요':c.at?`${md(day(uniso(c.at)))} ${c.at.slice(11)} 기준. ${c.gps?'새로고침하면 지금 위치로 바뀌어요.':'직접 고른 지역이에요.'}`:''}</p>`:'<p class="dim" style="margin-bottom:12px">내 위치의 날씨로 배경이 바뀌어요.</p>'}
   <button class="btn w" data-a="wxon" ${wxBusy?'disabled':''}>${c.gps?'지금 위치로 새로고침':'내 위치로 날씨 받기'}</button>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px"><input id="wxc" maxlength="30" placeholder="또는 지역 이름 (예: 부천시)" aria-label="지역 이름"><button class="btn g" data-a="wxget" ${wxBusy?'disabled':''}>찾기</button></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px"><input id="wxc" maxlength="30" placeholder="또는 지역 이름 (예: 수원시)" aria-label="지역 이름"><button class="btn g" data-a="wxget" ${wxBusy?'disabled':''}>찾기</button></div>
   <label class="c" style="margin-top:4px"><input type="checkbox" id="wxa" data-f="wxa" ${c.auto===false?'':'checked'}><span>한 시간마다 저절로 새로 받기</span></label></div>
   <div><h3 style="margin-bottom:8px">날씨</h3><div class="row" style="gap:7px">${chip('auto','실제 날씨')}${Object.entries(WX).map(([k,v])=>chip(k,v[0])).join('')}</div></div>
   <div><div class="row sb"><h3>시간대 미리보기</h3><button class="chip" data-a="skynow" ${pv.h==null?'hidden':''}>지금으로</button></div><input id="skh" type="range" min="0" max="24" step="0.25" value="${h}" aria-label="시간대 미리보기"><p class="sm dim num" id="skl">${pv.h==null?'지금 시각의 하늘이에요':hm(Math.round(h*60)%1440)+' 하늘'}</p></div>
