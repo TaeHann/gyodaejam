@@ -854,7 +854,7 @@ function payEst(p,r,y,m){const f=p.f||0,w=wOf(p),av=r.otp?0:avOf(p);if(!w)return
   if(p.t==='h'){add('기본 근무',r.nor/60*w,hr(r.nor)+'시간');add('유급휴일(주휴)',(p.wh??35)*w,(p.wh??35)+'시간')}else add('기본급',p.m||0);
   add('고정 수당',f);if(p.ni!==false)add('야간 50%',nh/60*w*.5,hr(nh)+'시간');if(av)add('평소 연장',av*w*1.5,av+'시간');else add('연장 150%',r.otp/60*w*1.5,hr(r.otp)+'시간');add('휴일 근무 150%',r.h1/60*w*1.5,hr(r.h1)+'시간');add('휴일 연장 200%',r.h2/60*w*2,hr(r.h2)+'시간');if(p.fh)add('명절 특근',r.fw/60*p.fh,hr(r.fw)+'시간');if(p.bi?.includes(m))add('성과급',p.ba);
   const t=L.reduce((x,l)=>x+l[1],0),D=deduct(p,t,y),dt=D.reduce((x,l)=>x+l[1],0);let bn=null;if(p.ba&&p.bs?.includes(m)){const x=f10(itax(p.ba,p.fam||1)*(p.wr||100)/100);bn={t:p.ba,net:p.ba-x-f10(x*.1)}}
-  const q=p.sl?.[`${y-1}-${P(m)}`],ex=q?[...q.P,...q.X].map(l=>l[0]).filter(k=>!/^(기본급|고정|보전|직책|직무|자격|근속|식대|교통|연장|야간|휴일|명절특근|성과급|상여|기타|국민연금|건강보험료?$|장기요양|고용보험|소득세|주민세|지방소득세)/.test(k)):[];return{w,L,t,D,dt,net:t-dt,bn,ex}}
+  const q=p.sl?.[`${y-1}-${P(m)}`],ex=q?[...q.P,...q.X].map(l=>l[0]).filter(k=>/정산/.test(k)||!/^(기본급|고정|보전|직책|직무|자격|근속|식대|교통|연장|야간|휴일|명절특근|성과급|상여|기타|국민연금|건강보험료?$|장기요양|고용보험|소득세|주민세|지방소득세)/.test(k)):[];return{w,L,t,D,dt,net:t-dt,bn,ex}}
 /* 지난달들은 그때 명세서의 기본급과 보험료로 계산 */
 const slKeys=p=>Object.keys(p.sl||{}).filter(k=>!k.endsWith('b')).sort(),ssum=a=>a.reduce((x,l)=>x+l[1],0);
 function payAt(p,y,m){const K=slKeys(p),k=`${y}-${P(m)}`;if(!K.length||k>=K.at(-1))return p;const h=K.filter(x=>x<=k).at(-1)||K[0];return{...p,...p.sl[h].o,y0:+h.slice(0,4)}}
