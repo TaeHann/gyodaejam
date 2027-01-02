@@ -1,5 +1,5 @@
 // 인터넷이 될 때는 늘 새 화면을 받고, 1.5초 안에 안 오면 저장해 둔 화면을 먼저 보여 줌(공장 안, 승강기)
-const C = 'gyodaejam-20270102130149',
+const C = 'gyodaejam-20270102131118',
   F = ["./", "index.html", "manifest.webmanifest", "gj-core.woff2", "gj-more.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];
 addEventListener('install', (e) => {
   e.waitUntil(
